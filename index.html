@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>صفحتي الشخصية</title>
+
+  <!-- خطوط وأيقونات -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+    /* شاشة الترحيب */
+    #splash {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: gold;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+    #splash h1 {
+      font-size: 2.5rem;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+      margin: 0;
+    }
+    #splash p {
+      font-size: 1.5rem;
+      color: white;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+    }
+    /* الصفحة الرئيسية */
+    #main {
+      display: none;
+      background: linear-gradient(180deg,#0f172a,#0b1220);
+      color: #e6eef8;
+      min-height: 100vh;
+      transition: background 0.5s, color 0.5s;
+    }
+    body.light #main {
+      --bg1: #f5f5f5;
+      --bg2: #e0e0e0;
+      color: #222;
+    }
+    .container{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .card{
+      background: rgba(255,255,255,0.03);
+      border-radius:18px;
+      padding:24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:22px;
+      max-width:980px;
+      width:100%;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover{
+      transform: translateY(-6px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+    .profile { text-align:center; }
+    .avatar {
+      width:150px;
+      height:150px;
+      border-radius:50%;
+      overflow:hidden;
+      margin:0 auto 12px;
+      border:4px solid rgba(255,255,255,0.2);
+      box-shadow: 0 0 20px rgba(124,58,237,0.7);
+      animation: glow 3s infinite alternate;
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 10px rgba(124,58,237,0.5); }
+      to { box-shadow: 0 0 25px rgba(6,182,212,0.8); }
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .name{font-size:20px;font-weight:700;margin-bottom:6px;}
+    .bio{font-size:13px;opacity:0.8;margin-bottom:12px;}
+    .links { padding:6px; }
+    .link-list{ display:grid; gap:10px; }
+    .link-item{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.05);
+      background: rgba(255,255,255,0.02);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .link-item:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .link-left{display:flex;gap:12px;align-items:center}
+    .link-left .icon{
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .link-item[data-account="instagram"] .icon { background: radial-gradient(circle at 30% 30%, #feda75, #d62976, #962fbf, #4f5bd5); }
+    .link-item[data-account="tiktok"] .icon { background: #000; }
+    .link-item[data-account="telegram"] .icon { background: #0088cc; }
+    .btn{
+      background: linear-gradient(135deg,#7c3aed,#06b6d4);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .copy-btn{
+      font-size:14px;
+      padding:6px 10px;
+      border-radius:10px;
+      background:transparent;
+      border:1px dashed rgba(255,255,255,0.2);
+      cursor:pointer;
+    }
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: linear-gradient(135deg,#7c3aed,#06b6d4);
+      border:none;
+      color:white;
+      padding:8px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+    @media (max-width:880px){
+      .card{grid-template-columns:1fr; padding:18px}
+      .avatar{width:120px;height:120px}
+    }
+  </style>
+</head>
+<body>
+  <!-- شاشة الترحيب -->
+  <div id="splash">
+    <h1>WALCOM TO MY PAGE</h1>
+    <p>213.Off</p>
+  </div>
+
+  <!-- الصفحة الرئيسية -->
+  <div id="main">
+    <button class="theme-toggle" onclick="document.body.classList.toggle('light')">تغيير الوضع</button>
+    <div class="container">
+      <div class="card">
+        <div class="profile">
+          <div class="avatar"><img src="https://via.placeholder.com/300x300.png?text=صورتك" alt="صورتك"></div>
+          <div class="name">اسمك هنا</div>
+          <div class="bio">نبذة قصيرة عنك</div>
+        </div>
+        <div class="links">
+          <div class="link-list">
+            <div class="link-item" data-account="instagram">
+              <div class="link-left">
+                <div class="icon"><i class="fab fa-instagram"></i></div>
+                <div class="link-text">
+                  <div class="title">إنستغرام</div>
+                  <div class="sub">@213.offc</div>
+                </div>
+              </div>
+              <div class="link-actions">
+                <a class="btn" href="https://www.instagram.com/213.offc?igsh=NW55bzBib2ZzeWNz" target="_blank">زيارة</a>
+                <button class="copy-btn" data-copy="https://www.instagram.com/213.offc?igsh=NW55bzBib2ZzeWNz">نسخ</button>
+              </div>
+            </div>
+            <div class="link-item" data-account="tiktok">
+              <div class="link-left">
+                <div class="icon"><i class="fab fa-tiktok"></i></div>
+                <div class="link-text">
+                  <div class="title">تيك توك</div>
+                  <div class="sub">@qoran.679</div>
+                </div>
+              </div>
+              <div class="link-actions">
+                <a class="btn" href="https://www.tiktok.com/@qoran.679?_t=ZN-8yl1Rlwcg6g&_r=1" target="_blank">زيارة</a>
+                <button class="copy-btn" data-copy="https://www.tiktok.com/@qoran.679?_t=ZN-8yl1Rlwcg6g&_r=1">نسخ</button>
+              </div>
+            </div>
+            <div class="link-item" data-account="telegram">
+              <div class="link-left">
+                <div class="icon"><i class="fab fa-telegram"></i></div>
+                <div class="link-text">
+                  <div class="title">تيليجرام</div>
+                  <div class="sub">@off571</div>
+                </div>
+              </div>
+              <div class="link-actions">
+                <a class="btn" href="https://t.me/off571" target="_blank">زيارة</a>
+                <button class="copy-btn" data-copy="https://t.me/off571">نسخ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // الانتقال من شاشة الترحيب للصفحة الرئيسية
+    setTimeout(() => {
+      document.getElementById('splash').style.display = 'none';
+      document.getElementById('main').style.display = 'block';
+    }, 2000);
+
+    // نسخ الروابط
+    document.addEventListener('click', function(e){
+      if (e.target.matches('.copy-btn')){
+        const toCopy = e.target.getAttribute('data-copy');
+        navigator.clipboard?.writeText(toCopy).then(()=>{
+          const old = e.target.textContent;
+          e.target.textContent = '✓ تم النسخ';
+          setTimeout(()=> e.target.textContent = old, 1300);
+        });
+      }
+    });
+  </script>
+</body>
+  </html>
